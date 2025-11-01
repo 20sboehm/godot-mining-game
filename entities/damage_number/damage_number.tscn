@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3 uid="uid://cq5c4twlt4agg"]
+
+[ext_resource type="Script" uid="uid://b8l6loaf3aval" path="res://entities/damage_number/damage_number.gd" id="1_viwwi"]
+
+[node name="DamageNumber" type="Label3D"]
+billboard = 1
+script = ExtResource("1_viwwi")
+
+[node name="LifetimeTimer" type="Timer" parent="."]
+wait_time = 0.6

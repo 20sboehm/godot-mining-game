@@ -1,0 +1,18 @@
+[gd_scene load_steps=3 format=3 uid="uid://dknv8l2vhdohj"]
+
+[ext_resource type="Script" uid="uid://cc5virngmqdks" path="res://ui/hud.gd" id="1_276te"]
+[ext_resource type="PackedScene" uid="uid://7npd04ny7772" path="res://ui/inventory/ui_player_inventory.tscn" id="1_rbyyf"]
+
+[node name="HUD" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_276te")
+
+[node name="PlayerInventory" parent="." instance=ExtResource("1_rbyyf")]
+layout_mode = 1
+offset_top = -250.0
+offset_bottom = 250.0

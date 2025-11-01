@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=3 uid="uid://bt2fju4ltjnu"]
+
+[ext_resource type="PackedScene" uid="uid://dyob65mdqvi0k" path="res://entities/rocks/tin/tin_rock.glb" id="1_gx1wr"]
+[ext_resource type="Script" uid="uid://cdfgdci7i0rw0" path="res://entities/rocks/tin/tin_rock.gd" id="1_lrbav"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_gx1wr"]
+radius = 0.7470703
+height = 1.4941406
+
+[node name="TinRock" type="StaticBody3D" groups=["minable"]]
+collision_mask = 0
+script = ExtResource("1_lrbav")
+
+[node name="tin_rock" parent="." instance=ExtResource("1_gx1wr")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(0.96436834, 0, 0.2645632, 0, 1, 0, -0.2645632, 0, 0.96436834, 0.047, 0.5, 0.048)
+shape = SubResource("CapsuleShape3D_gx1wr")
+
+[editable path="tin_rock"]

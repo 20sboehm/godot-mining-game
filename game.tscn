@@ -1,0 +1,54 @@
+[gd_scene load_steps=12 format=3 uid="uid://cbdm0noiwggxq"]
+
+[ext_resource type="Texture2D" uid="uid://cclt4c1iue00" path="res://addons/kenney_prototype_textures/dark/texture_01.png" id="1_80nbo"]
+[ext_resource type="Script" uid="uid://rvlyd61pq1gj" path="res://game.gd" id="1_feb5d"]
+[ext_resource type="PackedScene" uid="uid://cgca5fthsoby" path="res://entities/player/player.tscn" id="2_e2o6t"]
+[ext_resource type="PackedScene" uid="uid://dknv8l2vhdohj" path="res://ui/hud.tscn" id="2_eow3j"]
+[ext_resource type="Texture2D" uid="uid://dt4ulfox6lrtb" path="res://FS002_Day.png" id="2_ryrav"]
+[ext_resource type="PackedScene" uid="uid://ce7d5jas66lya" path="res://entities/rocks/copper/copper_rock.tscn" id="4_7jktm"]
+[ext_resource type="PackedScene" uid="uid://bt2fju4ltjnu" path="res://entities/rocks/tin/tin_rock.tscn" id="5_ryrav"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_eow3j"]
+panorama = ExtResource("2_ryrav")
+
+[sub_resource type="Sky" id="Sky_j5wjh"]
+sky_material = SubResource("PanoramaSkyMaterial_eow3j")
+
+[sub_resource type="Environment" id="Environment_7jktm"]
+background_mode = 2
+sky = SubResource("Sky_j5wjh")
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_e2o6t"]
+albedo_texture = ExtResource("1_80nbo")
+uv1_scale = Vector3(20, 20, 20)
+
+[node name="Game" type="Node3D"]
+script = ExtResource("1_feb5d")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="HUD" parent="CanvasLayer" instance=ExtResource("2_eow3j")]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_7jktm")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="CSGBox3D" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+material_override = SubResource("StandardMaterial3D_e2o6t")
+use_collision = true
+collision_mask = 0
+size = Vector3(20, 1, 20)
+
+[node name="Player" parent="." instance=ExtResource("2_e2o6t")]
+
+[node name="CopperRock" parent="." instance=ExtResource("4_7jktm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.069, 0, -3.555)
+
+[node name="TinRock" parent="." instance=ExtResource("5_ryrav")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.63, 0, 1.377)

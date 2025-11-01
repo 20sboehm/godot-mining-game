@@ -1,0 +1,28 @@
+[gd_scene load_steps=5 format=3 uid="uid://cgca5fthsoby"]
+
+[ext_resource type="Script" uid="uid://dd8rtj5qh4l8o" path="res://entities/player/player.gd" id="1_4flbx"]
+[ext_resource type="PackedScene" uid="uid://bnnlsr4haitnb" path="res://entities/tools/pickaxe/pickaxe.tscn" id="2_abrql"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_sh265"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_4flbx"]
+
+[node name="Player" type="CharacterBody3D"]
+script = ExtResource("1_4flbx")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_sh265")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+visible = false
+mesh = SubResource("CapsuleMesh_4flbx")
+
+[node name="Head" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Head"]
+
+[node name="Pickaxe" parent="Head" instance=ExtResource("2_abrql")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.31720373, -0.3562045, -0.5024914)
